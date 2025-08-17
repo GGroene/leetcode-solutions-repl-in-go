@@ -28,6 +28,11 @@ func repl() {
 	problem := 0
 	for reader.Scan() {
 		text := reader.Text()
+		if text == "" {
+			prompt("_")
+			continue
+		}
+		fmt.Println("")
 		if text == "qq" {
 			return
 		}
