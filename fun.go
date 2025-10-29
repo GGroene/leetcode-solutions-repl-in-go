@@ -84,6 +84,8 @@ func listProblems() {
 		32, "  Longest Valid Parentheses\n",
 		33, "  Search in Rotated Sorted Array\n",
 		38, "  Count and Say\n",
+		172, "  Factorial Trailing Zeroes\n",
+		174, "  Dungeon Game\n",
 		322, "  Coin Change\n",
 	)
 }
@@ -118,6 +120,10 @@ func IO(n int) {
 		fmt.Println("int -> binary search in rotated array (hard-coded)")
 	case 38:
 		fmt.Println("int -> count-and-say after [int] interations, starting at 1")
+	case 172:
+		fmt.Println("int -> trailing zeroes of its factorial")
+	case 174:
+		fmt.Println("hard-coded -> int of the knight's mimimal initial health to succeed")
 	case 322:
 		fmt.Println("int -> minimum amount of coins (hard-coded: 2,3,7) to match input value, -1 if not possible")
 	default:
@@ -159,6 +165,11 @@ func processInput(n int, s string) {
 		fmt.Println(search([]int{9, 10, 11, 12, 13, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8}, Atoi(s)))
 	case 38:
 		fmt.Println(countAndSay(Atoi(s)))
+	case 172:
+		fmt.Println(trailingZeroes(Atoi(s)))
+	case 174:
+		fmt.Println(calculateMinimumHP([][]int{{-2, -3, 3, 31}, {4, -5,-10, 1}, {57, 10, 30,-5}, {23, 5, -77, 1}}))
+		// fmt.Println(calculateMinimumHP([][]int{{3, 0, -3}, {-3,-2, -2}, {3, 1,-3}}))
 	case 322:
 		fmt.Println(coinChange([]int{2,3,7}, Atoi(s)))
 	default:
@@ -549,6 +560,82 @@ func RLE(n int, in string) string {
 		out = out + fmt.Sprintf("%d", count[i]) + string(chars[i])
 	}
 	return out
+}
+
+// leetcode problem 172
+func trailingZeroes(n int) int {
+	zeros := 0
+
+	// Since trailing zeroes only arise from factors of 10 (2*5), only factors of 5 will cause trailing zeroes
+	// Due to 5 being less common, this will be the bottleneck and thus only factors of 5 will contribute.
+	// This method avoids integer overflow by not having to calculate the full factorial.
+
+	for n > 0 {
+		n /= 5
+		zeros += n
+	}
+
+	return zeros
+}
+
+// leetcode problem 174
+func calculateMinimumHP(dungeon [][]int) int {
+	m := len(dungeon) 
+	n := len(dungeon[0])
+
+
+	tab := make([][]int, m + 1)
+
+	for i := m; i >= 0; i-- {
+		tab[i] = make([]int, n + 1)
+		for j := n; j >= 0; j-- {
+			if i==m || j==n {
+				tab[i][j] = 1
+			} else {
+				var min int
+				if i == m-1 || (j!=n-1&&tab[i][j+1]<tab[i+1][j]) {
+					min = tab[i][j+1]
+				} else {
+					min = tab[i+1][j]
+				}
+				step := dungeon[i][j]
+				diff := min - step
+
+				tab[i][j] = max(diff, 1)
+			}
+		}
+	}
+	drawDungeon(dungeon)
+	fmt.Println("")
+	return tab[0][0]
+}
+
+func drawDungeon(dungeon [][]int) {
+	for i := range len(dungeon) {
+		fmt.Print("+")
+		for range len(dungeon[0]) {
+			fmt.Print("-----+")
+		}
+		fmt.Print("\n")
+		for k := range(3) {
+			fmt.Print("|")
+			for j := range len(dungeon[0]) {
+				if k == 1 {
+					for range(3-len(strconv.Itoa(dungeon[i][j]))) {
+						fmt.Print(" ")
+					}
+					fmt.Print(dungeon[i][j])
+					fmt.Print("  ")
+				} else {fmt.Print("     ")}
+				fmt.Print("|")
+			}
+		fmt.Print("\n")
+		}
+	}
+	fmt.Print("+")
+	for range len(dungeon[0]) {
+		fmt.Print("-----+")
+	}
 }
 
 // leetcode problem 322
