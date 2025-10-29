@@ -7,6 +7,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"slices"
 )
 
 func main() {
@@ -69,20 +70,21 @@ func repl() {
 
 func listProblems() {
 	fmt.Print(
-		3, "  Longest Substring Without Repeating Characters\n",
-		5, "  Longest Palindromic Substring\n",
-		6, "  Zigzag Conversion\n",
-		7, "  Reverse Integer\n",
-		8, "  String to Integer (atoi)\n",
-		9, "  Palindrome Number\n",
-		10, " Regular Expression Matching\n",
-		12, " Integer to Roman\n",
-		13, " Roman to Integer\n",
-		20, " Valid Parentheses\n",
-		22, " Generate Parentheses\n",
-		32, " Longest Valid Parentheses\n",
-		33, " Search in Rotated Sorted Array\n",
-		38, " Count and Say\n",
+		3, "   Longest Substring Without Repeating Characters\n",
+		5, "   Longest Palindromic Substring\n",
+		6, "   Zigzag Conversion\n",
+		7, "   Reverse Integer\n",
+		8, "   String to Integer (atoi)\n",
+		9, "   Palindrome Number\n",
+		10, "  Regular Expression Matching\n",
+		12, "  Integer to Roman\n",
+		13, "  Roman to Integer\n",
+		20, "  Valid Parentheses\n",
+		22, "  Generate Parentheses\n",
+		32, "  Longest Valid Parentheses\n",
+		33, "  Search in Rotated Sorted Array\n",
+		38, "  Count and Say\n",
+		322, "  Coin Change\n",
 	)
 }
 
@@ -116,6 +118,8 @@ func IO(n int) {
 		fmt.Println("int -> binary search in rotated array (hard-coded)")
 	case 38:
 		fmt.Println("int -> count-and-say after [int] interations, starting at 1")
+	case 322:
+		fmt.Println("int -> minimum amount of coins (hard-coded: 2,3,7) to match input value, -1 if not possible")
 	default:
 		fmt.Println("Chosen problem number not in solution set")
 	}
@@ -155,6 +159,8 @@ func processInput(n int, s string) {
 		fmt.Println(search([]int{9, 10, 11, 12, 13, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8}, Atoi(s)))
 	case 38:
 		fmt.Println(countAndSay(Atoi(s)))
+	case 322:
+		fmt.Println(coinChange([]int{2,3,7}, Atoi(s)))
 	default:
 		fmt.Println(s)
 	}
@@ -543,4 +549,30 @@ func RLE(n int, in string) string {
 		out = out + fmt.Sprintf("%d", count[i]) + string(chars[i])
 	}
 	return out
+}
+
+// leetcode problem 322
+func coinChange(coins []int, amount int) int {
+	if len(coins) == 0 || amount < 0 {
+		return -1
+	}
+	if amount == 0 {
+		return 0
+	}
+	tab := []int{0}
+	for range amount {
+		tab = slices.Insert(tab,1,amount+1)
+	}
+	for i := range amount {
+		for _, v := range coins {
+			if i+1-v >= 0 {
+				tab[i+1] = min(tab[i+1], 1+tab[i+1-v])
+			}
+		}
+	}
+	if tab[amount] > amount {
+		return -1
+	} else {
+		return tab[amount]
+	}
 }
