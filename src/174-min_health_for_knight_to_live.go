@@ -33,7 +33,7 @@ func randomlyGenerateDungeon(m, n int) [][]int {
 	for i := m; i >= 0; i-- {
 		tab[i] = make([]int, n+1)
 		for j := n; j >= 0; j-- {
-			tab[i][j] = 3*rand.Intn(5)+rand.Intn(20)+rand.Intn(50)
+			tab[i][j] = -3*rand.Intn(4)-rand.Intn(15)+rand.Intn(35)
 		}
 	}
 	return tab
@@ -96,4 +96,5 @@ func drawDungeon(dungeon [][]int) {
 	for range len(dungeon[0]) {
 		fmt.Print("-----+")
 	}
+	fmt.Println("")
 }

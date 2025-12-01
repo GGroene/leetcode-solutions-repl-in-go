@@ -125,6 +125,7 @@ func IO(n int) {
 		fmt.Println("int -> trailing zeroes of its factorial")
 	case 174:
 		fmt.Println("int of a knight's mimimal initial health to conquer a dungeon. ")
+		fmt.Println("press 1 for a pre-generated dungeon or press 2 for a randomized one")
 	case 322:
 		fmt.Println("int -> minimum amount of coins (hard-coded: 2,3,7) to match input value, -1 if not possible")
 	default:
@@ -169,15 +170,12 @@ func processInput(n int, s string) {
 	case 172:
 		fmt.Println(exercises.TrailingZeroes(Atoi(s)))
 	case 174:
-		reader := bufio.NewScanner(os.Stdin)
-		fmt.Println("press 1 for a pre-generated dungeon or press 2 for a randomized one")
-		for reader.Scan() {
-			text1 := reader.Text()
-			switch text1 {
+		switch s {
 			case "1":
 				fmt.Println(exercises.CalculateMinimumHP([][]int{{-2, -3, 3, 31}, {4, -5, -10, 1}, {57, 10, 30, -5}, {23, 5, -77, 1}}))
 			case "2":
 				fmt.Println("Please enter the desired size of the dungeon as 2 separate integers.")
+			fmt.Print("(n n)>")
 				var m, n int
 				if _, err := fmt.Scan(&m, &n); err != nil {
 					fmt.Println("integer only inputs are expected.")
@@ -186,7 +184,23 @@ func processInput(n int, s string) {
 				var dungeon [][]int
 				fmt.Println(exercises.RandomizedDungeon(dungeon, int(m)-1, int(n)-1))
 			}
-		}
+		// reader := bufio.NewScanner(os.Stdin)
+		// for reader.Scan() {
+		// 	text1 := reader.Text()
+		// 	switch text1 {
+		// 	case "1":
+		// 		fmt.Println(exercises.CalculateMinimumHP([][]int{{-2, -3, 3, 31}, {4, -5, -10, 1}, {57, 10, 30, -5}, {23, 5, -77, 1}}))
+		// 	case "2":
+		// 		fmt.Println("Please enter the desired size of the dungeon as 2 separate integers.")
+		// 		var m, n int
+		// 		if _, err := fmt.Scan(&m, &n); err != nil {
+		// 			fmt.Println("integer only inputs are expected.")
+		// 			return
+		// 		}
+		// 		var dungeon [][]int
+		// 		fmt.Println(exercises.RandomizedDungeon(dungeon, int(m)-1, int(n)-1))
+		// 	}
+		// }
 	case 322:
 		fmt.Println(exercises.CoinChange([]int{2, 3, 7}, Atoi(s)))
 	default:
