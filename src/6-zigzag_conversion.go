@@ -1,7 +1,8 @@
 package exercises
 
 func Convert(s string, numRows int) string {
-	n := len(s)
+	runes := []rune(s)
+	n := len(runes)
 	if numRows <= 1 || numRows >= n {
 		return s
 	}
@@ -9,7 +10,7 @@ func Convert(s string, numRows int) string {
 	var ans string
 
 	for i := range n {
-		rowStacks[fold(i, numRows-1)] = rowStacks[fold(i, numRows-1)] + string(s[i])
+		rowStacks[fold(i, numRows-1)] = rowStacks[fold(i, numRows-1)] + string(runes[i])
 	}
 
 	for j := range numRows {

@@ -9,6 +9,12 @@ import (
 	"strings"
 )
 
+// longest input line that is accepted, in bytes
+const maxLineLength = 16 * 1024 * 1024
+
+// largest amount accepted for coin change (322), since its table grows with the amount
+const maxCoinAmount = 10_000_000
+
 func main() {
 	repl()
 }
@@ -36,6 +42,7 @@ func prompt(problem int) {
 // interactive terminal for testing solutions
 func repl() {
 	reader := bufio.NewScanner(os.Stdin)
+	reader.Buffer(nil, maxLineLength)
 
 	problem := 0
 	prompt(problem)
@@ -72,6 +79,11 @@ func repl() {
 			processInput(reader, problem, text)
 		}
 		prompt(problem)
+	}
+	if err := reader.Err(); err != nil {
+		fmt.Println()
+		fmt.Fprintln(os.Stderr, "could not read input:", err)
+		os.Exit(1)
 	}
 }
 
@@ -149,13 +161,14 @@ func processInput(reader *bufio.Scanner, n int, s string) {
 	case 5:
 		fmt.Println(exercises.LongestPalindrome(s))
 	case 6:
-		tmp := strings.Split(s, " ")
-		if len(tmp) != 2 {
+		// the text itself may contain spaces, so only the last one separates it from the number
+		i := strings.LastIndex(s, " ")
+		if i < 1 {
 			fmt.Println("expected input: string (white) int")
 			break
 		}
-		if x, ok := Atoi(tmp[1]); ok {
-			fmt.Println(exercises.Convert(tmp[0], x))
+		if x, ok := Atoi(s[i+1:]); ok {
+			fmt.Println(exercises.Convert(s[:i], x))
 		}
 	case 7:
 		if x, ok := Atoi(s); ok {
@@ -231,6 +244,10 @@ func processInput(reader *bufio.Scanner, n int, s string) {
 			}
 	case 322:
 		if x, ok := Atoi(s); ok {
+			if x > maxCoinAmount {
+				fmt.Printf("the amount can be at most %d.\n", maxCoinAmount)
+				break
+			}
 			fmt.Println(exercises.CoinChange([]int{2, 3, 7}, x))
 		}
 	default:

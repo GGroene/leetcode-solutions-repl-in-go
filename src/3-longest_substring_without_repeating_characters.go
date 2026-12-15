@@ -1,13 +1,14 @@
 package exercises
 
 func LengthOfLongestSubstring(s string) int {
-	utf8count := [128]int{}
+	runes := []rune(s)
+	count := map[rune]int{}
 	leftPtr, ans := 0, 0
 
-	for rightPtr, value := range s {
-		utf8count[value]++
-		for utf8count[value] > 1 {
-			utf8count[s[leftPtr]]--
+	for rightPtr, value := range runes {
+		count[value]++
+		for count[value] > 1 {
+			count[runes[leftPtr]]--
 			leftPtr++
 		}
 		ans = max(ans, rightPtr-leftPtr+1)

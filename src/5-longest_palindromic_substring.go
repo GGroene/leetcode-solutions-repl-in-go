@@ -1,7 +1,8 @@
 package exercises
 
 func LongestPalindrome(s string) string {
-	n := len(s)
+	runes := []rune(s)
+	n := len(runes)
 	if n < 2 {
 		return s
 	}
@@ -11,7 +12,7 @@ func LongestPalindrome(s string) string {
 		for leftPtr := range rightPtr {
 			check := true
 			for i := leftPtr; i < rightPtr-(rightPtr-leftPtr)/2; i++ {
-				if s[i] != s[rightPtr+leftPtr-i] {
+				if runes[i] != runes[rightPtr+leftPtr-i] {
 					check = false
 					break
 				}
@@ -22,5 +23,5 @@ func LongestPalindrome(s string) string {
 			}
 		}
 	}
-	return s[maxLeft : maxLeft+maxLength]
+	return string(runes[maxLeft : maxLeft+maxLength])
 }

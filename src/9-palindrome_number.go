@@ -1,14 +1,17 @@
 package exercises
 
 func IsPalindrome(x int) bool {
-	if x < 0 {
+	// a number ending in 0 can only be a palindrome if it is 0 itself
+	if x < 0 || (x%10 == 0 && x != 0) {
 		return false
 	}
-	if x < 10 {
-		return true
+
+	// only the last half of the digits is reversed, which can never overflow
+	reversed := 0
+	for x > reversed {
+		reversed = 10*reversed + x%10
+		x /= 10
 	}
-	if Reverse(x) == x {
-		return true
-	}
-	return false
+	// with an odd number of digits, the middle digit ends up in reversed and can be ignored
+	return x == reversed || x == reversed/10
 }
