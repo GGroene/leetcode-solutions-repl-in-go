@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestGenerateParenthesis checks that all combinations are valid and unique, and that none are missing.
 func TestGenerateParenthesis(t *testing.T) {
 	// the number of combinations follows the Catalan numbers
 	for n, want := range map[int]int{1: 1, 2: 2, 3: 5, 4: 14, 5: 42, 8: 1430} {

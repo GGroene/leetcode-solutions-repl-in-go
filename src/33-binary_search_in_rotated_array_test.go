@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// searches for every value, and the missing values around them, in every rotation
+// TestSearch searches for every value, and the missing values around them, in every rotation.
 func TestSearch(t *testing.T) {
 	for size := range 9 {
 		for rotation := range max(size, 1) {

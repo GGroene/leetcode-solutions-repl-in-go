@@ -5,7 +5,8 @@ import (
 	"testing"
 )
 
-// tries every path through the dungeon
+// tryAllPaths returns the minimal initial health by trying every path from room (i, j) to the bottom right.
+// The health and lowest arguments are the current and lowest health so far, relative to the start.
 func tryAllPaths(dungeon [][]int, i, j, health, lowest int) int {
 	health += dungeon[i][j]
 	lowest = min(lowest, health)
@@ -22,6 +23,7 @@ func tryAllPaths(dungeon [][]int, i, j, health, lowest int) int {
 	return best
 }
 
+// TestCalculateMinimumHP checks CalculateMinimumHP against known dungeons.
 func TestCalculateMinimumHP(t *testing.T) {
 	tests := []struct {
 		dungeon [][]int
@@ -40,6 +42,7 @@ func TestCalculateMinimumHP(t *testing.T) {
 	}
 }
 
+// TestRandomDungeons checks the size of random dungeons, and compares their answer against trying every path.
 func TestRandomDungeons(t *testing.T) {
 	for m := 1; m <= 5; m++ {
 		for n := 1; n <= 5; n++ {

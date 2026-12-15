@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestLengthOfLongestSubstring checks LengthOfLongestSubstring against known strings.
 func TestLengthOfLongestSubstring(t *testing.T) {
 	tests := []struct {
 		in   string

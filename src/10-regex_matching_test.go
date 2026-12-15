@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// compares against the regexp package of the standard library
+// TestIsMatch compares IsMatch against the regexp package of the standard library.
 func TestIsMatch(t *testing.T) {
 	inputs := allStrings("abx", 4)
 	for _, p := range allStrings("ab.*", 4) {

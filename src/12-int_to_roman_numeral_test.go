@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestIntToRoman checks IntToRoman against known numerals.
 func TestIntToRoman(t *testing.T) {
 	tests := []struct {
 		in   int
@@ -21,6 +22,7 @@ func TestIntToRoman(t *testing.T) {
 	}
 }
 
+// TestRomanRoundTrip checks that converting 1 to 3999 to a roman numeral and back gives the same number.
 func TestRomanRoundTrip(t *testing.T) {
 	for n := 1; n <= 3999; n++ {
 		if got := RomanToInt(IntToRoman(n)); got != n {

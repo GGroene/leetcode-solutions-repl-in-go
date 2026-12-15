@@ -1,5 +1,6 @@
 package exercises
 
+// LongestValidParentheses returns the length of the longest substring of s that consists of valid parentheses.
 func LongestValidParentheses(s string) int {
 	stack := []int{-1}
 	ans := 0

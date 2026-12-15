@@ -1,5 +1,6 @@
 package exercises
 
+// LengthOfLongestSubstring returns the length of the longest substring of s without repeating characters.
 func LengthOfLongestSubstring(s string) int {
 	runes := []rune(s)
 	count := map[rune]int{}

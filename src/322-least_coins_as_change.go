@@ -1,5 +1,7 @@
 package exercises
 
+// CoinChange returns the least number of coins needed to make up the amount, where every coin can be used
+// any number of times. It returns -1 if that is not possible.
 func CoinChange(coins []int, amount int) int {
 	if len(coins) == 0 || amount < 0 {
 		return -1

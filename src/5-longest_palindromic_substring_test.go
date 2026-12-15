@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// compares against checking every substring
+// TestLongestPalindrome compares LongestPalindrome against checking every substring.
 func TestLongestPalindrome(t *testing.T) {
 	for _, s := range append(allStrings("abé", 6), "babad", "forgeeksskeegfor") {
 		runes := []rune(s)

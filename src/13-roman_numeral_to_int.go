@@ -1,5 +1,6 @@
 package exercises
 
+// RomanToInt converts the roman numeral s to an integer. Characters other than MDCLXVI are ignored.
 func RomanToInt(s string) int {
 	num := 0
 	for i, v := range s {

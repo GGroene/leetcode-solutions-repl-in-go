@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestTrailingZeroes checks TrailingZeroes against known factorials.
 func TestTrailingZeroes(t *testing.T) {
 	tests := []struct {
 		in   int

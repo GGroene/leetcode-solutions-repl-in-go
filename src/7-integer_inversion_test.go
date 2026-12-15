@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestReverse checks Reverse, including results that do not fit in 32 bits.
 func TestReverse(t *testing.T) {
 	tests := []struct {
 		in   int

@@ -1,5 +1,7 @@
 package exercises
 
+// Search returns the index of target in nums, a sorted array of unique values that may have been rotated.
+// It returns -1 if target is not found.
 func Search(nums []int, target int) int {
 	l := 0
 	n := len(nums) - 1

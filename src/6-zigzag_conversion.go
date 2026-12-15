@@ -1,5 +1,6 @@
 package exercises
 
+// Convert writes s in a zigzag pattern over numRows rows, and returns the text read row by row.
 func Convert(s string, numRows int) string {
 	runes := []rune(s)
 	n := len(runes)
@@ -19,6 +20,7 @@ func Convert(s string, numRows int) string {
 	return ans
 
 }
+// fold returns the row of the nth character in the zigzag pattern, where thr is the index of the last row.
 func fold(n int, thr int) int {
 	if n%(2*thr) < thr {
 		return n % thr

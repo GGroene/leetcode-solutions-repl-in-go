@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestMyAtoi checks MyAtoi with signs, spaces, text, and numbers that do not fit in 32 bits.
 func TestMyAtoi(t *testing.T) {
 	tests := []struct {
 		in   string

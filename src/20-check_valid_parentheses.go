@@ -1,5 +1,6 @@
 package exercises
 
+// IsValid reports whether every bracket in s is closed by the same type of bracket, in the correct order.
 func IsValid(s string) bool {
 	stack := []rune{}
 	hash := map[rune]rune{')': '(', '}': '{', ']': '['}

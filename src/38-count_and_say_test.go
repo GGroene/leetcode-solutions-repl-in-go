@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestCountAndSay checks CountAndSay against the first elements of the sequence.
 func TestCountAndSay(t *testing.T) {
 	tests := []struct {
 		in   int

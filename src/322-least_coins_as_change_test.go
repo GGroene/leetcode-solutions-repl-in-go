@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestCoinChange checks CoinChange against known amounts.
 func TestCoinChange(t *testing.T) {
 	tests := []struct {
 		coins  []int

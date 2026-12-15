@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestIsValid checks IsValid with valid and invalid brackets.
 func TestIsValid(t *testing.T) {
 	tests := []struct {
 		in   string

@@ -1,5 +1,6 @@
 package exercises
 
+// IsPalindrome reports whether the digits of x read the same in both directions. Negative numbers never do.
 func IsPalindrome(x int) bool {
 	// a number ending in 0 can only be a palindrome if it is 0 itself
 	if x < 0 || (x%10 == 0 && x != 0) {

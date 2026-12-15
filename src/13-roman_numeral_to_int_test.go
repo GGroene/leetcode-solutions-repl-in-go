@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestRomanToInt checks RomanToInt against known numerals.
 func TestRomanToInt(t *testing.T) {
 	tests := []struct {
 		in   string

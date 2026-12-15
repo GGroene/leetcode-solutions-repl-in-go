@@ -2,6 +2,7 @@ package exercises
 
 import "testing"
 
+// TestConvert checks Convert against known conversions.
 func TestConvert(t *testing.T) {
 	tests := []struct {
 		in   string

@@ -1,5 +1,7 @@
 package exercises
 
+// IsMatch reports whether the pattern p matches all of s, where . matches any single character
+// and * matches zero or more of the character before it.
 func IsMatch(s string, p string) bool {
 	// tab[i][j] is true when the first i characters of s match the first j characters of p
 	tab := make([][]bool, len(s)+1)
@@ -25,6 +27,7 @@ func IsMatch(s string, p string) bool {
 	return tab[len(s)][len(p)]
 }
 
+// matchesChar reports whether a single pattern character matches c.
 func matchesChar(c, pattern byte) bool {
 	return pattern == '.' || pattern == c
 }

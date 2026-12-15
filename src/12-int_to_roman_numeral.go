@@ -1,5 +1,6 @@
 package exercises
 
+// IntToRoman converts num to a roman numeral.
 func IntToRoman(num int) string {
 	romanNum := ""
 	for range num / 1000 {

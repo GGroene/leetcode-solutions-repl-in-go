@@ -6,6 +6,8 @@ import (
 	"strconv"
 )
 
+// CalculateMinimumHP draws the dungeon and returns the minimal initial health the knight needs to get from
+// the top left to the bottom right, moving only right or down. It returns -1 if the dungeon is empty.
 func CalculateMinimumHP(dungeon [][]int) int {
 
 	if len(dungeon) == 0 || len(dungeon[0]) == 0 {
@@ -18,6 +20,8 @@ func CalculateMinimumHP(dungeon [][]int) int {
 	return dungeonTraversal(dungeon, m, n)
 }
 
+// RandomizedDungeon generates and draws a random dungeon of m rows and n columns, which both have to be at least 1,
+// and returns the minimal initial health the knight needs. The contents of the dungeon argument are not used.
 func RandomizedDungeon(dungeon [][]int, m, n int) int {
 
 	if len(dungeon) > 0 {
@@ -28,6 +32,8 @@ func RandomizedDungeon(dungeon [][]int, m, n int) int {
 	return dungeonTraversal(dungeon, m, n)
 }
 
+// randomlyGenerateDungeon returns a dungeon of m rows and n columns with random values,
+// where negative values are monsters that cost health.
 func randomlyGenerateDungeon(m, n int) [][]int {
 	tab := make([][]int, m)
 	for i := range m {
@@ -40,6 +46,8 @@ func randomlyGenerateDungeon(m, n int) [][]int {
 }
 
 
+// dungeonTraversal draws the dungeon of m rows and n columns, and returns the minimal initial health the knight needs.
+// It works back from the bottom right, storing the health needed when entering each room.
 func dungeonTraversal(dungeon [][]int, m, n int) int {
 
 	tab := make([][]int, m+1)
@@ -68,6 +76,7 @@ func dungeonTraversal(dungeon [][]int, m, n int) int {
 	return tab[0][0]
 }
 
+// drawDungeon prints the dungeon as a grid of rooms.
 func drawDungeon(dungeon [][]int) {
 	for i := range len(dungeon) {
 		fmt.Print("+")

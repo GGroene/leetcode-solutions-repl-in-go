@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// compares against checking every substring
+// TestLongestValidParentheses compares LongestValidParentheses against checking every substring.
 func TestLongestValidParentheses(t *testing.T) {
 	for _, s := range append(allStrings("()a", 7), ")()())", "(é)()") {
 		want := 0

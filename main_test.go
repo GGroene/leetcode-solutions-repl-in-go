@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// runs the repl with the given input, and returns everything it printed
+// runRepl runs the repl with the given input, and returns everything it printed.
 func runRepl(t *testing.T, input string) string {
 	t.Helper()
 	dir := t.TempDir()
@@ -41,6 +41,7 @@ func runRepl(t *testing.T, input string) string {
 	return string(printed)
 }
 
+// TestRepl checks the output of the repl for valid and invalid input.
 func TestRepl(t *testing.T) {
 	tests := []struct {
 		name  string
@@ -73,6 +74,7 @@ func TestRepl(t *testing.T) {
 	}
 }
 
+// TestQuit checks that nothing after a quit command is processed.
 func TestQuit(t *testing.T) {
 	// anything after quitting should not be processed
 	for _, input := range []string{"q\n22\n", "exit\n22\n", "qq\n22\n", "9\nqq\n22\n"} {
@@ -82,7 +84,7 @@ func TestQuit(t *testing.T) {
 	}
 }
 
-// every problem in the help list should be selectable
+// TestListedProblemsExist checks that every problem in the help list can be selected.
 func TestListedProblemsExist(t *testing.T) {
 	list := runRepl(t, "help\n")
 	count := 0

@@ -15,12 +15,12 @@ const maxLineLength = 16 * 1024 * 1024
 // largest amount accepted for coin change (322), since its table grows with the amount
 const maxCoinAmount = 10_000_000
 
+// main starts the interface.
 func main() {
 	repl()
 }
 
-// helper functions
-// prints an error and returns false if s is not a valid integer
+// Atoi converts s to an integer. If s is not a valid integer, it prints the error and returns false.
 func Atoi(s string) (int, bool) {
 	x, err := strconv.Atoi(s)
 	if err != nil {
@@ -30,7 +30,8 @@ func Atoi(s string) (int, bool) {
 	return x, true
 }
 
-// visual prompt
+// prompt prints the visual prompt with the number of the active problem,
+// or (_)> when no problem is selected (0).
 func prompt(problem int) {
 	if problem == 0 {
 		fmt.Print("(_)> ")
@@ -39,7 +40,7 @@ func prompt(problem int) {
 	}
 }
 
-// interactive terminal for testing solutions
+// repl runs the interactive terminal for testing solutions, until the user quits or the input ends.
 func repl() {
 	reader := bufio.NewScanner(os.Stdin)
 	reader.Buffer(nil, maxLineLength)
@@ -87,6 +88,7 @@ func repl() {
 	}
 }
 
+// listProblems prints the number and title of every available problem.
 func listProblems() {
 	fmt.Print(
 		3, "   Longest Substring Without Repeating Characters\n",
@@ -109,7 +111,7 @@ func listProblems() {
 	)
 }
 
-// prints the expected input of a problem, returns false if the problem does not exist
+// IO prints the expected input and the output of problem n. It returns false if the problem does not exist.
 func IO(n int) bool {
 	switch n {
 	case 3:
@@ -154,6 +156,8 @@ func IO(n int) bool {
 	return true
 }
 
+// processInput runs the solution of problem n on the input s and prints the result.
+// The reader is used by problems that ask for more input.
 func processInput(reader *bufio.Scanner, n int, s string) {
 	switch n {
 	case 3:

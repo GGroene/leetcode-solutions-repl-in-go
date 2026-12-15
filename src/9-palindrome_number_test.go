@@ -6,6 +6,7 @@ import (
 	"testing"
 )
 
+// TestIsPalindrome compares IsPalindrome against reversing the number as a string.
 func TestIsPalindrome(t *testing.T) {
 	inputs := []int{-121, 10000000001, 12345678987654321, 12345678987654322, math.MaxInt64}
 	for x := range 20000 {

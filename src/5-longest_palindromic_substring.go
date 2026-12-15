@@ -1,5 +1,6 @@
 package exercises
 
+// LongestPalindrome returns the longest palindromic substring of s.
 func LongestPalindrome(s string) string {
 	runes := []rune(s)
 	n := len(runes)

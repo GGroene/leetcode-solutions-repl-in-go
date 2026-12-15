@@ -1,5 +1,6 @@
 package exercises
 
+// TrailingZeroes returns the number of trailing zeroes in the factorial of n.
 func TrailingZeroes(n int) int {
 	zeros := 0
 
