@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math/rand"
 	"strconv"
+	"strings"
 )
 
 // CalculateMinimumHP draws the dungeon and returns the minimal initial health the knight needs to get from
@@ -21,14 +22,9 @@ func CalculateMinimumHP(dungeon [][]int) int {
 }
 
 // RandomizedDungeon generates and draws a random dungeon of m rows and n columns, which both have to be at least 1,
-// and returns the minimal initial health the knight needs. The contents of the dungeon argument are not used.
-func RandomizedDungeon(dungeon [][]int, m, n int) int {
-
-	if len(dungeon) > 0 {
-		fmt.Println("provide a slice for the dungeon by method of var dungeon [][]int, provide the desired size of the dungeon in the 2nd and 3rd argument. the damage values will be randomized in this mode.")
-	}
-
-	dungeon = randomlyGenerateDungeon(m, n)
+// and returns the minimal initial health the knight needs.
+func RandomizedDungeon(m, n int) int {
+	dungeon := randomlyGenerateDungeon(m, n)
 	return dungeonTraversal(dungeon, m, n)
 }
 
@@ -76,25 +72,34 @@ func dungeonTraversal(dungeon [][]int, m, n int) int {
 	return tab[0][0]
 }
 
-// drawDungeon prints the dungeon as a grid of rooms.
+// drawDungeon prints the dungeon as a grid of rooms, which are wide enough to fit the longest value.
 func drawDungeon(dungeon [][]int) {
+	width := 3
+	for _, row := range dungeon {
+		for _, v := range row {
+			width = max(width, len(strconv.Itoa(v)))
+		}
+	}
+	wall := strings.Repeat("-", width+2) + "+"
+	empty := strings.Repeat(" ", width+2)
+
 	for i := range len(dungeon) {
 		fmt.Print("+")
 		for range len(dungeon[0]) {
-			fmt.Print("-----+")
+			fmt.Print(wall)
 		}
 		fmt.Print("\n")
 		for k := range 3 {
 			fmt.Print("|")
 			for j := range len(dungeon[0]) {
 				if k == 1 {
-					for range 3 - len(strconv.Itoa(dungeon[i][j])) {
+					for range width - len(strconv.Itoa(dungeon[i][j])) {
 						fmt.Print(" ")
 					}
 					fmt.Print(dungeon[i][j])
 					fmt.Print("  ")
 				} else {
-					fmt.Print("     ")
+					fmt.Print(empty)
 				}
 				fmt.Print("|")
 			}
@@ -103,7 +108,7 @@ func drawDungeon(dungeon [][]int) {
 	}
 	fmt.Print("+")
 	for range len(dungeon[0]) {
-		fmt.Print("-----+")
+		fmt.Print(wall)
 	}
 	fmt.Println("")
 }

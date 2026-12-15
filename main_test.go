@@ -63,6 +63,15 @@ func TestRepl(t *testing.T) {
 		{"dungeon of size 0", "174\n2\n0 3\n", "at least 1 row and 1 column"},
 		{"dungeon of negative size", "174\n2\n-1 3\n", "at least 1 row and 1 column"},
 		{"dungeon size with leftover input", "174\n2\n2 2 q\n", "expected input: int (white) int\n\n(174)> "},
+		{"entered dungeon", "174\n3\n-2 -3 3, -5 -10 1, 10 30 -5\n", "\n7\n"},
+		{"entered dungeon with wide values", "174\n3\n-1000 5\n", "+-------+-------+\n|       |       |\n|-1000  |    5  |\n"},
+		{"entered dungeon with uneven rows", "174\n3\n1 2, 3\n", "row 2 has 1 rooms, but the first row has 2."},
+		{"entered dungeon with an empty row", "174\n3\n1 2,\n", "row 2 of the dungeon is empty."},
+		{"entered dungeon with text", "174\n3\n1 x\n", "invalid syntax"},
+		{"count and say", "38\n4\n", "\n1211\n"},
+		{"count and say with a starting value", "38\n3 22\n", "\n22\n\n(38)> "},
+		{"count and say with another starting value", "38\n3 5\n", "\n1115\n"},
+		{"count and say with too much input", "38\n3 5 5\n", "expected input: int (white) string"},
 		{"line longer than 64 KB", "3\n" + strings.Repeat("ab", 35000) + "\n", "\n2\n"},
 	}
 	for _, tt := range tests {

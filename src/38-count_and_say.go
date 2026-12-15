@@ -9,11 +9,11 @@ func CountAndSay(n int) string {
 	return RLE(n, "1")
 }
 
-// RLE returns the nth element of the count-and-say sequence, by run-length encoding the element before it.
-// The in argument has no effect, since the sequence always starts with "1".
+// RLE returns the nth element of the count-and-say sequence that starts with in,
+// by run-length encoding the element before it.
 func RLE(n int, in string) string {
 	if n <= 1 {
-		return "1"
+		return in
 	}
 	nStr := RLE(n-1, in)
 	count := []int{}

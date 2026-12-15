@@ -141,12 +141,12 @@ func IO(n int) bool {
 	case 33:
 		fmt.Println("int -> binary search in rotated array (hard-coded)")
 	case 38:
-		fmt.Println("int -> count-and-say after [int] interations, starting at 1")
+		fmt.Println("int (white) string -> count-and-say after [int] iterations, starting at [string] (optional, 1 by default)")
 	case 172:
 		fmt.Println("int -> trailing zeroes of its factorial")
 	case 174:
 		fmt.Println("int of a knight's mimimal initial health to conquer a dungeon. ")
-		fmt.Println("press 1 for a pre-generated dungeon or press 2 for a randomized one")
+		fmt.Println("press 1 for a pre-generated dungeon, press 2 for a randomized one or press 3 to enter one")
 	case 322:
 		fmt.Println("int -> minimum amount of coins (hard-coded: 2,3,7) to match input value, -1 if not possible")
 	default:
@@ -154,6 +154,32 @@ func IO(n int) bool {
 		return false
 	}
 	return true
+}
+
+// parseDungeon converts s to a dungeon, where rows are separated by commas and rooms by spaces.
+// If s is not a valid dungeon, it prints the problem and returns false.
+func parseDungeon(s string) ([][]int, bool) {
+	dungeon := [][]int{}
+	for i, line := range strings.Split(s, ",") {
+		row := []int{}
+		for _, room := range strings.Fields(line) {
+			x, ok := Atoi(room)
+			if !ok {
+				return nil, false
+			}
+			row = append(row, x)
+		}
+		if len(row) == 0 {
+			fmt.Printf("row %d of the dungeon is empty.\n", i+1)
+			return nil, false
+		}
+		if i > 0 && len(row) != len(dungeon[0]) {
+			fmt.Printf("row %d has %d rooms, but the first row has %d.\n", i+1, len(row), len(dungeon[0]))
+			return nil, false
+		}
+		dungeon = append(dungeon, row)
+	}
+	return dungeon, true
 }
 
 // processInput runs the solution of problem n on the input s and prints the result.
@@ -212,7 +238,18 @@ func processInput(reader *bufio.Scanner, n int, s string) {
 			fmt.Println(exercises.Search([]int{9, 10, 11, 12, 13, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8}, x))
 		}
 	case 38:
-		if x, ok := Atoi(s); ok {
+		args := strings.Fields(s)
+		if len(args) != 1 && len(args) != 2 {
+			fmt.Println("expected input: int (white) string, where the string is optional")
+			break
+		}
+		x, ok := Atoi(args[0])
+		if !ok {
+			break
+		}
+		if len(args) == 2 {
+			fmt.Println(exercises.RLE(x, args[1]))
+		} else {
 			fmt.Println(exercises.CountAndSay(x))
 		}
 	case 172:
@@ -243,8 +280,17 @@ func processInput(reader *bufio.Scanner, n int, s string) {
 					fmt.Println("the dungeon needs at least 1 row and 1 column.")
 					break
 				}
-				var dungeon [][]int
-				fmt.Println(exercises.RandomizedDungeon(dungeon, m, n))
+				fmt.Println(exercises.RandomizedDungeon(m, n))
+			case "3":
+				fmt.Println("Please enter the rooms of the dungeon as integers, with a comma between the rows.")
+				fmt.Println("For example: -2 -3 3, -5 -10 1, 10 30 -5")
+				fmt.Print("(n n, n n)>")
+				if !reader.Scan() {
+					return
+				}
+				if dungeon, ok := parseDungeon(reader.Text()); ok {
+					fmt.Println(exercises.CalculateMinimumHP(dungeon))
+				}
 			}
 	case 322:
 		if x, ok := Atoi(s); ok {
