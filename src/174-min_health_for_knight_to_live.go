@@ -29,10 +29,10 @@ func RandomizedDungeon(dungeon [][]int, m, n int) int {
 }
 
 func randomlyGenerateDungeon(m, n int) [][]int {
-	tab := make([][]int, m+1)
-	for i := m; i >= 0; i-- {
-		tab[i] = make([]int, n+1)
-		for j := n; j >= 0; j-- {
+	tab := make([][]int, m)
+	for i := range m {
+		tab[i] = make([]int, n)
+		for j := range n {
 			tab[i][j] = -3*rand.Intn(4)-rand.Intn(15)+rand.Intn(35)
 		}
 	}

@@ -182,7 +182,7 @@ func processInput(n int, s string) {
 					return
 				}
 				var dungeon [][]int
-				fmt.Println(exercises.RandomizedDungeon(dungeon, int(m)-1, int(n)-1))
+				fmt.Println(exercises.RandomizedDungeon(dungeon, m, n))
 			}
 		// reader := bufio.NewScanner(os.Stdin)
 		// for reader.Scan() {
