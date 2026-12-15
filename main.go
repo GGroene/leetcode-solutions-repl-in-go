@@ -20,18 +20,24 @@ func Atoi(s string) int {
 }
 
 // visual prompt
-func prompt(s string) { fmt.Printf("(%s)> ", s) }
+func prompt(problem int) {
+	if problem == 0 {
+		fmt.Print("(_)> ")
+	} else {
+		fmt.Printf("(%d)> ", problem)
+	}
+}
 
 // interactive terminal for testing solutions
 func repl() {
 	reader := bufio.NewScanner(os.Stdin)
 
-	prompt("_")
 	problem := 0
+	prompt(problem)
 	for reader.Scan() {
 		text := reader.Text()
 		if text == "" {
-			prompt("_")
+			prompt(problem)
 			continue
 		}
 		fmt.Println("")
@@ -43,21 +49,21 @@ func repl() {
 				return
 			} else {
 				problem = 0
-				prompt("_")
+				prompt(problem)
 				continue
 			}
 		}
 		if problem == 0 {
 			if text == "h" || text == "help" || text == "?" {
 				listProblems()
-				prompt("_")
+				prompt(problem)
 				continue
 			}
 
 			num, err := strconv.Atoi(text)
 			if err != nil {
 				fmt.Println(err)
-				prompt("_")
+				prompt(problem)
 				continue
 			}
 			problem = num
@@ -65,7 +71,7 @@ func repl() {
 		} else {
 			processInput(problem, text)
 		}
-		prompt(fmt.Sprintf("%d", problem))
+		prompt(problem)
 	}
 }
 
