@@ -45,3 +45,10 @@ If the provided problem number is not an integer, a syntax error will be shown t
 
 To exit back out to the problem selection interface `(_)>` when in a specific problem testing interface (such as `(22)>` of the earlier example), this can be done by typing either `exit` or `q` and pressing return.
 This is were the command `qq` differs from before: this command terminates the entire program and will drop the user back into their shell instantly.
+
+## Running the tests
+
+Every solution has its own test file in `src`, and the interface itself is tested in `main_test.go`. The user can run all of them with:
+```
+go test ./src/... && go test main.go main_test.go
+```
