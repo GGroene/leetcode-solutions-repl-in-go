@@ -1,48 +1,30 @@
 package exercises
 
-import (
-	"fmt"
-	"strings"
-)
-
-// FIXME: work in progress
 func IsMatch(s string, p string) bool {
-	lastc := ' '
-	for i, c := range p {
-		if c == '*' {
-			lastv := ' '
-			for j, v := range s {
-				if lastc == '.' || v == lastc || v == lastv {
-					tmpStr := strings.Clone(s)
-					fmt.Println(tmpStr[j+1:], string(p[i+1:]))
-					if len(p) == i+1 || IsMatch(tmpStr[j+1:], string(p[i+1:])) {
-						return true
-					}
-					lastv = v
-				} else {
+	// tab[i][j] is true when the first i characters of s match the first j characters of p
+	tab := make([][]bool, len(s)+1)
+	for i := range tab {
+		tab[i] = make([]bool, len(p)+1)
+	}
+	tab[0][0] = true
+
+	for i := 0; i <= len(s); i++ {
+		for j := 1; j <= len(p); j++ {
+			if p[j-1] == '*' {
+				if j < 2 {
+					// a leading * has no character to repeat, so it never matches
 					continue
 				}
-			}
-		} else {
-			if len(p) > i+1 && p[i+1] == '*' {
-				lastc = c
-				continue
-			}
-			if len(s) == 0 {
-				return false
-			} else if len(s) == 1 {
-				s = ""
+				// either use the x* zero times, or let it consume one more character of s
+				tab[i][j] = tab[i][j-2] || (i > 0 && matchesChar(s[i-1], p[j-2]) && tab[i-1][j])
 			} else {
-				if c == '.' {
-					s = s[1:]
-				} else if c == rune(s[0]) {
-					s = s[1:]
-				} else {
-					return false
-				}
+				tab[i][j] = i > 0 && matchesChar(s[i-1], p[j-1]) && tab[i-1][j-1]
 			}
 		}
-		lastc = c
 	}
-	return len(s) == 0
+	return tab[len(s)][len(p)]
+}
+
+func matchesChar(c, pattern byte) bool {
+	return pattern == '.' || pattern == c
 }

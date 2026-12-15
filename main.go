@@ -150,6 +150,10 @@ func processInput(n int, s string) {
 		fmt.Println(exercises.IsPalindrome(Atoi(s)))
 	case 10:
 		tmp := strings.Split(s, " ")
+		if len(tmp) != 2 {
+			fmt.Println("expected input: string (white) string")
+			break
+		}
 		fmt.Println(exercises.IsMatch(tmp[0], tmp[1]))
 	case 12:
 		fmt.Println(exercises.IntToRoman(Atoi(s)))
