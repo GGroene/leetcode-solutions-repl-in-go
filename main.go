@@ -103,7 +103,7 @@ func IO(n int) bool {
 	case 3:
 		fmt.Println("string -> length of longest substring")
 	case 5:
-		fmt.Println("string -> length of longest palindrome")
+		fmt.Println("string -> longest palindromic substring")
 	case 6:
 		fmt.Println("string (white) int -> zigzag text problem")
 	case 7:
@@ -229,23 +229,6 @@ func processInput(reader *bufio.Scanner, n int, s string) {
 				var dungeon [][]int
 				fmt.Println(exercises.RandomizedDungeon(dungeon, m, n))
 			}
-		// reader := bufio.NewScanner(os.Stdin)
-		// for reader.Scan() {
-		// 	text1 := reader.Text()
-		// 	switch text1 {
-		// 	case "1":
-		// 		fmt.Println(exercises.CalculateMinimumHP([][]int{{-2, -3, 3, 31}, {4, -5, -10, 1}, {57, 10, 30, -5}, {23, 5, -77, 1}}))
-		// 	case "2":
-		// 		fmt.Println("Please enter the desired size of the dungeon as 2 separate integers.")
-		// 		var m, n int
-		// 		if _, err := fmt.Scan(&m, &n); err != nil {
-		// 			fmt.Println("integer only inputs are expected.")
-		// 			return
-		// 		}
-		// 		var dungeon [][]int
-		// 		fmt.Println(exercises.RandomizedDungeon(dungeon, int(m)-1, int(n)-1))
-		// 	}
-		// }
 	case 322:
 		if x, ok := Atoi(s); ok {
 			fmt.Println(exercises.CoinChange([]int{2, 3, 7}, x))

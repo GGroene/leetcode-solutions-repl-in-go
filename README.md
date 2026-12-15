@@ -21,10 +21,10 @@ I have written the project in go, since it is a language I am already somewhat f
 
 To start up the interface, executing the following command from the user shell:
 ```
-go run fun.go
+go run main.go
 ```
 will enter the user into a REPL-style of command line interface, and initially show the problem selection interface prompt `(_)>`.
-Note that the user can also build a binary using `go build fun.go` and run the executable that is produced.
+Note that the user can also build a binary using `go build main.go` and run the executable that is produced.
 
 ### Utility commands
 
