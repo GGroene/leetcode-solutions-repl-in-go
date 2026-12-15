@@ -141,7 +141,7 @@ func processInput(n int, s string) {
 		fmt.Println(exercises.LongestPalindrome(s))
 	case 6:
 		tmp := strings.Split(s, " ")
-		fmt.Println(exercises.Convert(tmp[1], Atoi(tmp[0])))
+		fmt.Println(exercises.Convert(tmp[0], Atoi(tmp[1])))
 	case 7:
 		fmt.Println(exercises.Reverse(Atoi(s)))
 	case 8:
