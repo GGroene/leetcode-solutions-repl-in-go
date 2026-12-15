@@ -14,9 +14,14 @@ func main() {
 }
 
 // helper functions
-func Atoi(s string) int {
-	x, _ := strconv.Atoi(s)
-	return x
+// prints an error and returns false if s is not a valid integer
+func Atoi(s string) (int, bool) {
+	x, err := strconv.Atoi(s)
+	if err != nil {
+		fmt.Println(err)
+		return 0, false
+	}
+	return x, true
 }
 
 // visual prompt
@@ -151,13 +156,19 @@ func processInput(n int, s string) {
 			fmt.Println("expected input: string (white) int")
 			break
 		}
-		fmt.Println(exercises.Convert(tmp[0], Atoi(tmp[1])))
+		if x, ok := Atoi(tmp[1]); ok {
+			fmt.Println(exercises.Convert(tmp[0], x))
+		}
 	case 7:
-		fmt.Println(exercises.Reverse(Atoi(s)))
+		if x, ok := Atoi(s); ok {
+			fmt.Println(exercises.Reverse(x))
+		}
 	case 8:
 		fmt.Println(exercises.MyAtoi(s))
 	case 9:
-		fmt.Println(exercises.IsPalindrome(Atoi(s)))
+		if x, ok := Atoi(s); ok {
+			fmt.Println(exercises.IsPalindrome(x))
+		}
 	case 10:
 		tmp := strings.Split(s, " ")
 		if len(tmp) != 2 {
@@ -166,23 +177,33 @@ func processInput(n int, s string) {
 		}
 		fmt.Println(exercises.IsMatch(tmp[0], tmp[1]))
 	case 12:
-		fmt.Println(exercises.IntToRoman(Atoi(s)))
+		if x, ok := Atoi(s); ok {
+			fmt.Println(exercises.IntToRoman(x))
+		}
 	case 13:
 		fmt.Println(exercises.RomanToInt(s))
 	case 20:
 		fmt.Println(exercises.IsValid(s))
 	case 22:
-		for _, x1 := range exercises.GenerateParenthesis(Atoi(s)) {
-			fmt.Println(x1)
+		if x, ok := Atoi(s); ok {
+			for _, x1 := range exercises.GenerateParenthesis(x) {
+				fmt.Println(x1)
+			}
 		}
 	case 32:
 		fmt.Println(exercises.LongestValidParentheses(s))
 	case 33:
-		fmt.Println(exercises.Search([]int{9, 10, 11, 12, 13, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8}, Atoi(s)))
+		if x, ok := Atoi(s); ok {
+			fmt.Println(exercises.Search([]int{9, 10, 11, 12, 13, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8}, x))
+		}
 	case 38:
-		fmt.Println(exercises.CountAndSay(Atoi(s)))
+		if x, ok := Atoi(s); ok {
+			fmt.Println(exercises.CountAndSay(x))
+		}
 	case 172:
-		fmt.Println(exercises.TrailingZeroes(Atoi(s)))
+		if x, ok := Atoi(s); ok {
+			fmt.Println(exercises.TrailingZeroes(x))
+		}
 	case 174:
 		switch s {
 			case "1":
@@ -220,7 +241,9 @@ func processInput(n int, s string) {
 		// 	}
 		// }
 	case 322:
-		fmt.Println(exercises.CoinChange([]int{2, 3, 7}, Atoi(s)))
+		if x, ok := Atoi(s); ok {
+			fmt.Println(exercises.CoinChange([]int{2, 3, 7}, x))
+		}
 	default:
 		fmt.Println(s)
 	}
