@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.work
+          # there are no dependencies to cache
+          cache: false
+      # main.go is not part of a module, so it is addressed by file name
+      - name: Build
+        run: go build -o /dev/null main.go
+      - name: Vet
+        run: |
+          go vet ./src/...
+          go vet main.go main_test.go
+      - name: Test solutions
+        run: go test ./src/...
+      - name: Test interface
+        run: go test main.go main_test.go
