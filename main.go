@@ -69,7 +69,7 @@ func repl() {
 				problem = num
 			}
 		} else {
-			processInput(problem, text)
+			processInput(reader, problem, text)
 		}
 		prompt(problem)
 	}
@@ -142,7 +142,7 @@ func IO(n int) bool {
 	return true
 }
 
-func processInput(n int, s string) {
+func processInput(reader *bufio.Scanner, n int, s string) {
 	switch n {
 	case 3:
 		fmt.Println(exercises.LengthOfLongestSubstring(s))
@@ -209,10 +209,18 @@ func processInput(n int, s string) {
 			case "2":
 				fmt.Println("Please enter the desired size of the dungeon as 2 separate integers.")
 			fmt.Print("(n n)>")
-				var m, n int
-				if _, err := fmt.Scan(&m, &n); err != nil {
-					fmt.Println("integer only inputs are expected.")
+				if !reader.Scan() {
 					return
+				}
+				size := strings.Fields(reader.Text())
+				if len(size) != 2 {
+					fmt.Println("expected input: int (white) int")
+					break
+				}
+				m, ok1 := Atoi(size[0])
+				n, ok2 := Atoi(size[1])
+				if !ok1 || !ok2 {
+					break
 				}
 				if m < 1 || n < 1 {
 					fmt.Println("the dungeon needs at least 1 row and 1 column.")
