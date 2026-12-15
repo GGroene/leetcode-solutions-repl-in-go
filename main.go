@@ -65,14 +65,9 @@ func repl() {
 				continue
 			}
 
-			num, err := strconv.Atoi(text)
-			if err != nil {
-				fmt.Println(err)
-				prompt(problem)
-				continue
+			if num, ok := Atoi(text); ok && IO(num) {
+				problem = num
 			}
-			problem = num
-			IO(problem)
 		} else {
 			processInput(problem, text)
 		}
@@ -102,7 +97,8 @@ func listProblems() {
 	)
 }
 
-func IO(n int) {
+// prints the expected input of a problem, returns false if the problem does not exist
+func IO(n int) bool {
 	switch n {
 	case 3:
 		fmt.Println("string -> length of longest substring")
@@ -141,7 +137,9 @@ func IO(n int) {
 		fmt.Println("int -> minimum amount of coins (hard-coded: 2,3,7) to match input value, -1 if not possible")
 	default:
 		fmt.Println("Chosen problem number not in solution set")
+		return false
 	}
+	return true
 }
 
 func processInput(n int, s string) {
