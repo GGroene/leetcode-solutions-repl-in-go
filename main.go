@@ -189,6 +189,10 @@ func processInput(n int, s string) {
 					fmt.Println("integer only inputs are expected.")
 					return
 				}
+				if m < 1 || n < 1 {
+					fmt.Println("the dungeon needs at least 1 row and 1 column.")
+					break
+				}
 				var dungeon [][]int
 				fmt.Println(exercises.RandomizedDungeon(dungeon, m, n))
 			}
