@@ -6,12 +6,12 @@ func MyAtoi(s string) int {
 	i, n := 0, len(s)
 	num := 0
 
-	if i == n {
-		return 0
-	}
-
 	for i < n && s[i] == ' ' {
 		i++
+	}
+
+	if i == n {
+		return 0
 	}
 
 	sign := 1
