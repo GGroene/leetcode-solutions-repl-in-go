@@ -141,6 +141,10 @@ func processInput(n int, s string) {
 		fmt.Println(exercises.LongestPalindrome(s))
 	case 6:
 		tmp := strings.Split(s, " ")
+		if len(tmp) != 2 {
+			fmt.Println("expected input: string (white) int")
+			break
+		}
 		fmt.Println(exercises.Convert(tmp[0], Atoi(tmp[1])))
 	case 7:
 		fmt.Println(exercises.Reverse(Atoi(s)))
